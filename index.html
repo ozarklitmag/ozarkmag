@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ozark</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #fff; }
+  body { display: flex; align-items: center; justify-content: center; }
+  .side { position: fixed; right: 4vw; top: 50%; transform: translateY(-50%); text-align: right; }
+  .side nav { margin-top: 0.75rem; display: flex; justify-content: flex-end; gap: 1rem; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(0.8rem, 1.2vw, 1rem); }
+  .side nav a { color: #333; text-decoration: none; }
+  .side nav a:hover { text-decoration: underline; }
+  .issue { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1rem, 2vw, 1.75rem); letter-spacing: 0.08em; color: #333; }
+  .stage { position: relative; width: min(90vw, 880px); aspect-ratio: 880 / 712; }
+  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  #weird { visibility: hidden; }
+  #weird.show { visibility: visible; }
+  #og.hide { visibility: hidden; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <img id="og" src="og.png" alt="Ozark">
+  <img id="weird" src="dark.png" alt="Ozark (dark)">
+</div>
+<div class="side">
+  <div class="issue">Issue 1 :: Fall 2027</div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#submissions">Submissions</a>
+    <a href="#shop">Shop</a>
+  </nav>
+</div>
+<script>
+  const weird = document.getElementById('weird');
+  const og = document.getElementById('og');
+  setInterval(() => {
+    weird.classList.add('show');
+    og.classList.add('hide');
+    setTimeout(() => {
+      weird.classList.remove('show');
+      og.classList.remove('hide');
+    }, 300);
+  }, 5000);
+</script>
+</body>
+</html>
