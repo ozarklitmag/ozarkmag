@@ -12,6 +12,10 @@
   .side nav a { color: #333; text-decoration: none; }
   .side nav a:hover { text-decoration: underline; }
   .issue { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1rem, 2vw, 1.75rem); letter-spacing: 0.08em; color: #333; }
+  @media (max-width: 700px) {
+    .side { top: auto; bottom: 4vh; left: 0; right: 0; transform: none; text-align: center; }
+    .side nav { justify-content: center; }
+  }
   .stage { position: relative; width: min(90vw, 880px); aspect-ratio: 880 / 712; }
   .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   #weird { visibility: hidden; }
